@@ -210,7 +210,7 @@
             <span class="phare-tag">Pour l'axe « ${p.axeLabel.toLowerCase()} »</span>
             <h3>${info.titre}</h3>
             <p style="margin:14px 0">${info.benefice}</p>
-            <div style="padding-top:14px;border-top:1px solid var(--pierre)">${tag} &nbsp;<span style="font-size:14px;color:var(--terre)">Lire la fiche →</span></div>
+            <div style="padding-top:14px;border-top:1px solid var(--pierre)">${tag} &nbsp;<span style="font-size:14px;color:var(--terre)">Lire la fiche</span></div>
           </a>`;
       }).join("");
 

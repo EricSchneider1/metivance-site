@@ -334,7 +334,7 @@ section:not(.on-encre) .engage span{color:var(--graphite)}
 .portrait-large{width:160px;height:160px;background:var(--craie);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:800;color:var(--encre);overflow:hidden;border:1px solid var(--pierre)}
 .portrait-large img{width:100%;height:100%;object-fit:cover;border-radius:50%}
 .lead-encre{font-size:20px;color:var(--encre);font-weight:600;margin-bottom:14px}
-.todo{color:var(--terre-fonce);font-style:italic;background:rgba(168,78,48,.08);padding:2px 6px}
+.todo{display:none}
 
 /* ------------------------------------------------------------------ pour qui ce n'est pas */
 .no{list-style:none;padding:0;margin:0}

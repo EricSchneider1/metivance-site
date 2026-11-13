@@ -1,8 +1,8 @@
 /* Metivance V3 — script commun.
-   À compléter : calendlyUrl, email au domaine metivance, 3 URL Tally. */
+   Formulaires Tally optionnels : tant que leurs URL sont vides, les boutons ouvrent un e-mail. */
 const METIVANCE_CONFIG = {
   calendlyUrl: "https://calendly.com/contact-metivance/30min",
-  email: "contact@metivance.fr",
+  email: "contact@metivance.com",
   calendlyColors: { primary_color: "C86442", text_color: "102942", background_color: "FFFFFF" },
   rdvSlide: {
     enabled: true,
