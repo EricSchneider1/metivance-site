@@ -1,0 +1,327 @@
+[
+  {
+    "from": "/animation/",
+    "to": "/fonctions/animation/",
+    "status": 301
+  },
+  {
+    "from": "/animation/assistant-franchises/",
+    "to": "/phares/assistant-franchises/",
+    "status": 301
+  },
+  {
+    "from": "/animation/audits-qualite/",
+    "to": "/phares/audits-qualite/",
+    "status": 301
+  },
+  {
+    "from": "/animation/demandes-franchises/",
+    "to": "/fonctions/animation/",
+    "status": 301
+  },
+  {
+    "from": "/animation/fideliser-les-meilleurs/",
+    "to": "/fonctions/animation/",
+    "status": 301
+  },
+  {
+    "from": "/animation/multi-franchises/",
+    "to": "/fonctions/animation/",
+    "status": 301
+  },
+  {
+    "from": "/animation/points-de-vente-en-difficulte/",
+    "to": "/fonctions/animation/",
+    "status": 301
+  },
+  {
+    "from": "/animation/preparer-les-visites/",
+    "to": "/phares/preparer-les-visites/",
+    "status": 301
+  },
+  {
+    "from": "/animation/remontees-terrain/",
+    "to": "/fonctions/animation/",
+    "status": 301
+  },
+  {
+    "from": "/animation/reunions-regionales/",
+    "to": "/fonctions/animation/",
+    "status": 301
+  },
+  {
+    "from": "/commerce/",
+    "to": "/fonctions/commerce/",
+    "status": 301
+  },
+  {
+    "from": "/commerce/avis-clients/",
+    "to": "/fonctions/commerce/",
+    "status": 301
+  },
+  {
+    "from": "/commerce/clients-inactifs/",
+    "to": "/fonctions/commerce/",
+    "status": 301
+  },
+  {
+    "from": "/commerce/communication-locale/",
+    "to": "/fonctions/commerce/",
+    "status": 301
+  },
+  {
+    "from": "/commerce/demandes-clients/",
+    "to": "/fonctions/commerce/",
+    "status": 301
+  },
+  {
+    "from": "/commerce/mesurer-les-campagnes/",
+    "to": "/fonctions/commerce/",
+    "status": 301
+  },
+  {
+    "from": "/commerce/propositions-commerciales/",
+    "to": "/fonctions/commerce/",
+    "status": 301
+  },
+  {
+    "from": "/commerce/qualifier-les-prospects/",
+    "to": "/phares/qualifier-les-prospects/",
+    "status": 301
+  },
+  {
+    "from": "/commerce/valider-les-supports/",
+    "to": "/fonctions/commerce/",
+    "status": 301
+  },
+  {
+    "from": "/commerce/veille-marche/",
+    "to": "/fonctions/commerce/",
+    "status": 301
+  },
+  {
+    "from": "/developpement/",
+    "to": "/fonctions/developpement/",
+    "status": 301
+  },
+  {
+    "from": "/developpement/dossier-comite-agrement/",
+    "to": "/fonctions/developpement/",
+    "status": 301
+  },
+  {
+    "from": "/developpement/etude-implantation/",
+    "to": "/fonctions/developpement/",
+    "status": 301
+  },
+  {
+    "from": "/developpement/franchises-en-place/",
+    "to": "/fonctions/developpement/",
+    "status": 301
+  },
+  {
+    "from": "/developpement/noter-les-candidats/",
+    "to": "/fonctions/developpement/",
+    "status": 301
+  },
+  {
+    "from": "/developpement/premiers-mois-franchise/",
+    "to": "/fonctions/developpement/",
+    "status": 301
+  },
+  {
+    "from": "/developpement/preparer-les-ouvertures/",
+    "to": "/phares/preparer-les-ouvertures/",
+    "status": 301
+  },
+  {
+    "from": "/developpement/previsionnel-candidat/",
+    "to": "/fonctions/developpement/",
+    "status": 301
+  },
+  {
+    "from": "/developpement/salon-franchise/",
+    "to": "/fonctions/developpement/",
+    "status": 301
+  },
+  {
+    "from": "/developpement/suivre-le-parcours-candidat/",
+    "to": "/phares/suivre-le-parcours-candidat/",
+    "status": 301
+  },
+  {
+    "from": "/developpement/territoires/",
+    "to": "/fonctions/developpement/",
+    "status": 301
+  },
+  {
+    "from": "/juridique/",
+    "to": "/fonctions/juridique/",
+    "status": 301
+  },
+  {
+    "from": "/juridique/attestations-franchises/",
+    "to": "/fonctions/juridique/",
+    "status": 301
+  },
+  {
+    "from": "/juridique/due-diligence-reseau/",
+    "to": "/fonctions/juridique/",
+    "status": 301
+  },
+  {
+    "from": "/juridique/portefeuille-de-contrats/",
+    "to": "/fonctions/juridique/",
+    "status": 301
+  },
+  {
+    "from": "/juridique/rgpd-et-ia-dans-le-reseau/",
+    "to": "/fonctions/juridique/",
+    "status": 301
+  },
+  {
+    "from": "/juridique/veille-reglementaire/",
+    "to": "/fonctions/juridique/",
+    "status": 301
+  },
+  {
+    "from": "/organisation/",
+    "to": "/fonctions/organisation/",
+    "status": 301
+  },
+  {
+    "from": "/organisation/ia-dans-le-reseau/",
+    "to": "/fonctions/organisation/",
+    "status": 301
+  },
+  {
+    "from": "/organisation/integrer-un-reseau-rachete/",
+    "to": "/fonctions/organisation/",
+    "status": 301
+  },
+  {
+    "from": "/organisation/montee-en-competence/",
+    "to": "/fonctions/organisation/",
+    "status": 301
+  },
+  {
+    "from": "/organisation/recrutement/",
+    "to": "/fonctions/organisation/",
+    "status": 301
+  },
+  {
+    "from": "/organisation/suivi-des-decisions/",
+    "to": "/fonctions/organisation/",
+    "status": 301
+  },
+  {
+    "from": "/performance-financiere/",
+    "to": "/fonctions/performance-financiere/",
+    "status": 301
+  },
+  {
+    "from": "/performance-financiere/achats-reseau/",
+    "to": "/fonctions/performance-financiere/",
+    "status": 301
+  },
+  {
+    "from": "/performance-financiere/analyser-les-bilans/",
+    "to": "/fonctions/performance-financiere/",
+    "status": 301
+  },
+  {
+    "from": "/performance-financiere/comparer-les-points-de-vente/",
+    "to": "/phares/comparer-les-points-de-vente/",
+    "status": 301
+  },
+  {
+    "from": "/performance-financiere/fiche-enseigne/",
+    "to": "/fonctions/performance-financiere/",
+    "status": 301
+  },
+  {
+    "from": "/performance-financiere/redevances/",
+    "to": "/fonctions/performance-financiere/",
+    "status": 301
+  },
+  {
+    "from": "/performance-financiere/risque-franchise/",
+    "to": "/fonctions/performance-financiere/",
+    "status": 301
+  },
+  {
+    "from": "/pilotage/",
+    "to": "/fonctions/pilotage/",
+    "status": 301
+  },
+  {
+    "from": "/pilotage/comites-de-direction/",
+    "to": "/fonctions/pilotage/",
+    "status": 301
+  },
+  {
+    "from": "/pilotage/fiabiliser-les-donnees/",
+    "to": "/fonctions/pilotage/",
+    "status": 301
+  },
+  {
+    "from": "/pilotage/portefeuille-de-projets/",
+    "to": "/fonctions/pilotage/",
+    "status": 301
+  },
+  {
+    "from": "/pilotage/previsions-redevances/",
+    "to": "/fonctions/pilotage/",
+    "status": 301
+  },
+  {
+    "from": "/pilotage/synthese-hebdomadaire/",
+    "to": "/fonctions/pilotage/",
+    "status": 301
+  },
+  {
+    "from": "/pilotage/tableau-de-bord-franchise/",
+    "to": "/fonctions/pilotage/",
+    "status": 301
+  },
+  {
+    "from": "/pilotage/tableau-de-bord-reseau/",
+    "to": "/phares/tableau-de-bord-reseau/",
+    "status": 301
+  },
+  {
+    "from": "/savoir-faire/",
+    "to": "/fonctions/savoir-faire/",
+    "status": 301
+  },
+  {
+    "from": "/savoir-faire/deployer-une-nouveaute/",
+    "to": "/fonctions/savoir-faire/",
+    "status": 301
+  },
+  {
+    "from": "/savoir-faire/fiches-reflexes/",
+    "to": "/fonctions/savoir-faire/",
+    "status": 301
+  },
+  {
+    "from": "/savoir-faire/formation-initiale/",
+    "to": "/fonctions/savoir-faire/",
+    "status": 301
+  },
+  {
+    "from": "/savoir-faire/former-les-equipes/",
+    "to": "/fonctions/savoir-faire/",
+    "status": 301
+  },
+  {
+    "from": "/savoir-faire/manuel-operatoire/",
+    "to": "/fonctions/savoir-faire/",
+    "status": 301
+  },
+  {
+    "from": "/savoir-faire/mises-en-situation/",
+    "to": "/fonctions/savoir-faire/",
+    "status": 301
+  }
+]
