@@ -323,5 +323,45 @@
     "from": "/savoir-faire/mises-en-situation/",
     "to": "/fonctions/savoir-faire/",
     "status": 301
+  },
+  {
+    "from": "/methode/",
+    "to": "/approche/",
+    "status": 301
+  },
+  {
+    "from": "/ia-metier-tete-de-reseau/",
+    "to": "/tetes-de-reseau/",
+    "status": 301
+  },
+  {
+    "from": "/ressources/",
+    "to": "/questions/",
+    "status": 301
+  },
+  {
+    "from": "/ressources/garde-fous-agent-ia/",
+    "to": "/questions/securiser-les-usages-de-l-ia/",
+    "status": 301
+  },
+  {
+    "from": "/ressources/hebergement-souverainete-ia/",
+    "to": "/questions/heberger-son-ia-en-europe/",
+    "status": 301
+  },
+  {
+    "from": "/ressources/mesurer-gain-ia-reseau/",
+    "to": "/questions/l-ia-fait-elle-gagner-du-temps/",
+    "status": 301
+  },
+  {
+    "from": "/ressources/equipes-reseau-ia/",
+    "to": "/tetes-de-reseau/equipes-reseau-ia/",
+    "status": 301
+  },
+  {
+    "from": "/ressources/responsable-donnees-franchise/",
+    "to": "/tetes-de-reseau/responsable-donnees-franchise/",
+    "status": 301
   }
 ]

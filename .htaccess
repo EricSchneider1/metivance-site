@@ -2,6 +2,17 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
+  # V4 (5 décembre 2026)
+  RewriteRule "^methode/$" "/approche/" [R=301,L]
+  RewriteRule "^ia-metier-tete-de-reseau/$" "/tetes-de-reseau/" [R=301,L]
+  RewriteRule "^ressources/$" "/questions/" [R=301,L]
+  RewriteRule "^ressources/garde-fous-agent-ia/$" "/questions/securiser-les-usages-de-l-ia/" [R=301,L]
+  RewriteRule "^ressources/hebergement-souverainete-ia/$" "/questions/heberger-son-ia-en-europe/" [R=301,L]
+  RewriteRule "^ressources/mesurer-gain-ia-reseau/$" "/questions/l-ia-fait-elle-gagner-du-temps/" [R=301,L]
+  RewriteRule "^ressources/equipes-reseau-ia/$" "/tetes-de-reseau/equipes-reseau-ia/" [R=301,L]
+  RewriteRule "^ressources/responsable-donnees-franchise/$" "/tetes-de-reseau/responsable-donnees-franchise/" [R=301,L]
+
+
   RewriteRule "^animation/$" "/fonctions/animation/" [R=301,L]
   RewriteRule "^animation/assistant-franchises/$" "/phares/assistant-franchises/" [R=301,L]
   RewriteRule "^animation/audits-qualite/$" "/phares/audits-qualite/" [R=301,L]
