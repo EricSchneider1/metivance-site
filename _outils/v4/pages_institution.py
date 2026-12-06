@@ -3,7 +3,8 @@
 import os
 import re
 
-from gabarit import RACINE, appel_final, bouton_rdv, engage, hero, liste, page, paras, section
+from gabarit import RACINE, appel_final, bouton_rdv, engage, hero, liste, page, paras, resoudre, section
+from visuels import credit, img, schema
 
 
 def qui_sommes_nous():
@@ -14,7 +15,7 @@ def qui_sommes_nous():
         paras(
             "Écrire du code devient à la portée de tous. La difficulté n'est plus là. Elle est de comprendre un besoin, d'en mesurer la valeur, de le traduire en un projet réaliste, puis de le faire vivre dans la durée.",
             "C'est pourquoi notre équipe réunit des praticiens qui ont exercé les métiers de l'entreprise pendant des années (direction, développement, animation, pilotage, commercial) et des ingénieurs qui conçoivent, hébergent, sécurisent et maintiennent les solutions. Les premiers savent ce qui fait gagner du temps. Les seconds savent comment le construire proprement.",
-        ),
+        ) + schema("s6"),
     )
     corps += section(
         "Le fondateur",
@@ -69,6 +70,7 @@ def approche():
         "Hommes. Méthodes. Outils.",
         "Trois leviers, toujours dans cet ordre. Aucun ne tient seul.",
         fil=[("approche/", "Notre approche")], baseline="Notre approche",
+        photo="p17",
     )
     corps += section(
         "Notre mission",
@@ -189,6 +191,13 @@ def retouche_entretien():
     s = s.replace("pendant l'entretien — et nous", "pendant l'entretien, et nous")
     s = s.replace("../methode/index.html\">Lire la méthode complète", "../approche/index.html\">Lire notre approche")
     s = s.replace("Lire la méthode complète", "Lire notre approche")
+    if "hero-photo" not in s:
+        fig = resoudre(f'<figure class="hero-img">{img("p16", eager=True, sizes="(max-width: 900px) 100vw, 45vw")}'
+                       f'<figcaption>{credit("p16")}</figcaption></figure>\n', "entretien/")
+        s = re.sub(r'<section class="hero"><div class="wrap">\n(.*?)</div></section>',
+                   lambda m: ('<section class="hero hero-photo"><div class="wrap">\n<div class="hero-texte">\n'
+                              + m.group(1) + "</div>\n" + fig + "</div></section>"),
+                   s, count=1, flags=re.S)
     _ecrire("entretien/", s)
 
 

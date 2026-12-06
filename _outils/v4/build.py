@@ -315,6 +315,52 @@ section:not(.on-encre) .data dd{color:var(--graphite)}
 /* pages en préparation (non publiées) */
 .en-attente{display:inline-block;margin-top:16px;padding:6px 12px;background:var(--ocre);color:var(--encre);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
 .a-fournir{font-weight:700;color:var(--terre-fonce)}
+
+/* ------------------------------------------------------------------ visuels (6 décembre 2026) */
+/* bandeau d'ouverture avec photo */
+.hero-photo .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.hero-photo h1{max-width:20ch}
+.hero-img{margin:0;position:relative}
+.hero-img img{display:block;width:100%;aspect-ratio:4/3.4;object-fit:cover;border-radius:4px;box-shadow:-14px 14px 0 var(--terre)}
+.hero-img figcaption{margin-top:20px;font-size:12px;color:var(--sur-encre)}
+.hero-img figcaption a{color:var(--sur-encre)}
+@media (max-width:900px){
+  .hero-photo .wrap{grid-template-columns:1fr}
+  .hero-img{order:-1;margin-bottom:8px}
+  .hero-img img{aspect-ratio:16/9;box-shadow:-8px 8px 0 var(--terre)}
+}
+/* photos dans le corps */
+.photo{margin:0}
+.photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+.photo figcaption,.schema figcaption{margin-top:8px;font-size:12px;color:var(--pierre-fonce)}
+.photo figcaption a{color:inherit}
+.on-encre .photo figcaption,.on-encre .schema figcaption{color:var(--sur-encre)}
+.bande-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.bande-photos .photo:nth-child(2) img{aspect-ratio:4/3.6}
+@media (max-width:700px){.bande-photos{grid-template-columns:1fr 1fr}.bande-photos .photo:nth-child(3){display:none}}
+.section-bande{padding:0 0 clamp(48px,6vw,80px)}
+.section-bande .bande-photos{margin-top:0}
+/* schémas (classe .visuel : neutralise l'ancien cadre .schema) */
+.schema.visuel{margin:0 0 32px;background:none;padding:0;overflow:visible}
+.section .schema.visuel:not(:first-child){margin-top:32px}
+.schema svg{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--pierre)}
+.on-encre .schema svg{border-color:var(--filet-encre)}
+.on-craie .schema svg{border-color:transparent}
+@media (max-width:700px){
+  .rail>*,.wrap>*{min-width:0}
+  .schema.visuel{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+  .schema.visuel svg{min-width:640px}
+  .schema.visuel::after{content:"Faites glisser pour voir tout le schéma";display:block;font-size:12px;color:var(--pierre-fonce);margin-top:6px;position:sticky;left:0}
+  .on-encre .schema.visuel::after{color:var(--sur-encre)}
+}
+/* pictogrammes dans les listes de services */
+.cailloux a:has(.picto){grid-template-columns:48px minmax(0,1fr) minmax(0,2fr);align-items:center}
+.cailloux .picto{width:44px;height:44px;object-fit:contain}
+.on-encre .cailloux .picto{filter:brightness(0) invert(1);opacity:.85}
+@media (max-width:600px){
+  .cailloux a:has(.picto){grid-template-columns:44px 1fr;column-gap:14px}
+  .cailloux a:has(.picto) span{grid-column:2}
+}
 """
 
 
