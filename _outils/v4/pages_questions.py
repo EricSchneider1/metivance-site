@@ -2,6 +2,7 @@
 from gabarit import (PUBLIER_TECHNIQUE, appel_final, engage, faq_jsonld, hero, liste, mention_prix, page,
                      paras, section, section_large, statut_mesure)
 from pages_offres import Q, liens_questions
+from visuels import schema
 from pages_securite_cas import classement, trois_chemins
 
 THEMES = [
@@ -30,6 +31,21 @@ def theme_de(cle):
     return None, []
 
 
+SOURCE_QUESTIONNAIRE = "Questionnaire mené chez un client, septembre 2026, 20 répondants. Chiffres mesurés."
+SCHEMAS_Q = {
+    "risques": ("s4", SOURCE_QUESTIONNAIRE),
+    "donnees": ("s2", ""),
+    "outil": ("s2", ""),
+    "europe": ("s2", ""),
+    "modeste": ("s2", ""),
+    "confier": ("s3", ""),
+    "charte": ("s3", "Le classement des données, socle de toute charte."),
+    "securiser": ("s3", ""),
+    "temps": ("s5", ""),
+    "soi-meme": ("s1", ""),
+}
+
+
 def _question(cle, reponse, sections, offres, description, avertissement="", sources="", indexable=True):
     lien, titre = Q[cle]
     corps = hero(titre, fil=[("questions/", "Vos questions"), (lien, titre)], baseline="Vos questions",
@@ -37,6 +53,9 @@ def _question(cle, reponse, sections, offres, description, avertissement="", sou
                  + (('  <p class="en-attente">Page en préparation, non publiée : contenu à fournir.</p>\n') if not indexable else ""))
     corps += ('<section class="section tight"><div class="wrap"><div class="reponse-courte">'
               f'<p class="rc-titre">La réponse courte</p><p>{reponse}</p></div></div></section>\n')
+    if cle in SCHEMAS_Q:
+        code, leg = SCHEMAS_Q[cle]
+        corps += f'<section class="section tight"><div class="wrap">{schema(code, leg)}</div></section>\n'
     fonds = ["on-craie", ""]
     for i, (t, contenu) in enumerate(sections):
         corps += section(t, contenu, fond=fonds[i % 2])

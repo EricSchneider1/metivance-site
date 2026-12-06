@@ -6,6 +6,16 @@ import re
 from gabarit import (RACINE, appel_final, ba, bouton_rdv, carte, cartes, engage, hero, liste, mention_prix,
                      page, paras, section, section_large, statut_a_mesurer, statut_mesure, statut_neutre)
 from pages_offres import CAS, carte_cas, liens_questions
+from visuels import PICTOS_SERVICES, bande, schema
+
+PHOTOS_SERVICES = {
+    "services/direction-generale/": "p02",
+    "services/direction-des-operations/": "p09",
+    "services/commercial/": "p12",
+    "services/rh-et-paie/": "p04",
+    "services/finance-et-gestion/": "p15",
+    "services/marketing-et-communication/": "p07",
+}
 
 CARTES_CAS = {
     "animateurs": lambda: carte_cas("animateurs", "Niveau 2 · Direction des opérations", statut_mesure("Mesuré : 20 à 30 % de temps rendu")),
@@ -139,7 +149,7 @@ SERVICES = [
 def service(s):
     lignes = [(t, a, b) for t, a, b in s["taches"]]
     corps = hero(s["titre"], fil=[("services/", "Par service"), (s["chemin"], s["nom"])], baseline=f"Par service · {s['nom']}",
-                 cta=[bouton_rdv("service-hero")])
+                 cta=[bouton_rdv("service-hero")], photo=PHOTOS_SERVICES[s["chemin"]])
     corps += section("Le caillou", paras(s["caillou"]) + s.get("garde_fou", ""))
     mesure = ""
     if s.get("mesure"):
@@ -150,7 +160,7 @@ def service(s):
         intro="Tâche par tâche, ce qui change.",
         fond="on-craie",
     )
-    corps += section("Ce que l'humain garde", liste(s["humain"]))
+    corps += section("Ce que l'humain garde", liste(s["humain"]) + schema("s8"))
     if s["cas"]:
         corps += section_large("Les cas liés", cartes([CARTES_CAS[c]() for c in s["cas"]]), fond="on-craie")
     corps += section("Vos questions", liens_questions(s["questions"]) + s.get("apres", ""))
@@ -160,11 +170,11 @@ def service(s):
 
 
 def services_index():
-    lis = "".join(f'<li><a href="@/{s["chemin"]}"><b>{s["nom"]}</b><span>{s["titre"]}</span></a></li>' for s in SERVICES)
+    lis = "".join(f'<li><a href="@/{s["chemin"]}"><img class="picto" src="@/assets/pictos/picto-{PICTOS_SERVICES[s["chemin"]]}.svg" alt=""><b>{s["nom"]}</b><span>{s["titre"]}</span></a></li>' for s in SERVICES)
     corps = hero("Où se cachent vos cailloux ?",
                  "Dans chaque service, il y a des tâches indispensables qui prennent des heures et n'animent personne. Nous les retirons.",
-                 fil=[("services/", "Par service")], baseline="Par service")
-    corps += section("Six services", f'<ul class="cailloux">{lis}</ul>')
+                 fil=[("services/", "Par service")], baseline="Par service", photo="p04")
+    corps += section("Six services", schema("s5") + f'<ul class="cailloux">{lis}</ul>')
     corps += appel_final(position="services")
     page("services/", "L'IA par service : direction, opérations, commercial, RH, finance, marketing",
          "Direction générale, opérations, commercial, ressources humaines et paie, finance, marketing : les tâches que l'on peut retirer, service par service.",
@@ -214,6 +224,7 @@ def tetes_de_reseau():
         "Franchise, succursales, commerce associé. Développement, animation, pilotage, performance financière : pendant plus de trente ans.",
         fil=[("tetes-de-reseau/", "Têtes de réseau")], baseline="Verticale · Têtes de réseau",
         cta=[bouton_rdv("tdr-hero"), '<a class="btn btn-ghost" href="@/demi-journee-codir/" data-cta="tdr-codir">La demi-journée CODIR</a>'],
+        photo="p08",
     )
     corps += section(
         "Pourquoi partir du métier, pas de l'outil",
@@ -222,6 +233,7 @@ def tetes_de_reseau():
             "Partir de l'outil, c'est acheter une solution générique et chercher ensuite où la caser. Partir du métier, c'est lister ce qui pèse chez vous et ne garder que les tâches qu'une machine peut faire mieux ou plus vite, sans jamais remplacer le jugement.",
         ),
     )
+    corps += f'<section class="section section-bande"><div class="wrap">{bande(["p06", "p10", "p12"])}</div></section>\n'
     corps += section_large("Les 8 fonctions d'une tête de réseau", f'<ul class="phares-grid">{fonctions}</ul>',
                            intro="Chaque fonction a sa page, avec ses usages.", fond="on-craie")
     corps += section_large(

@@ -2,6 +2,7 @@
 from gabarit import (PUBLIER_TECHNIQUE, appel_final, bouton, bouton_rdv, carte, cartes, engage, faq,
                      faq_jsonld, hero, liste, mention_prix, page, paras, section, section_large,
                      statut_mesure, statut_neutre)
+from visuels import PICTOS_SERVICES, bande, photo, schema
 
 CAS = {
     "animateurs": ("cas/rendre-l-animateur-a-son-terrain/", "Rendre l'animateur à son terrain"),
@@ -77,20 +78,17 @@ def accueil():
         ("services/finance-et-gestion/", "Finance et gestion", "les contrôles et rapprochements qui cassent dès qu'un fichier change de nom."),
         ("services/marketing-et-communication/", "Marketing et communication", "des contacts qui arrivent par cinq canaux et ne se retrouvent dans aucun tableau."),
     ]
-    lis = "".join(f'<li><a href="@/{l}"><b>{n}</b><span>{t}</span></a></li>' for l, n, t in cailloux)
+    lis = "".join(f'<li><a href="@/{l}"><img class="picto" src="@/assets/pictos/picto-{PICTOS_SERVICES[l]}.svg" alt=""><b>{n}</b><span>{t}</span></a></li>' for l, n, t in cailloux)
 
     corps = hero(
         "Le métier d'abord.",
         "L'IA est déjà dans votre entreprise. Nous vous aidons à en reprendre la main, puis à en tirer un vrai gain, service par service, avec vos données hébergées en Europe.",
         cta=[bouton_rdv("hero"), bouton("offres/", "Voir nos trois offres", "hero-offres")],
+        photo="p01",
     )
     corps += section(
         "Vos équipes n'ont pas attendu.",
-        '<ul class="chiffres">'
-        '<li><b>18 sur 20</b><span>personnes utilisaient déjà une IA dans leur travail.</span></li>'
-        '<li><b>La moitié</b><span>des utilisateurs le faisait sur un compte gratuit ou personnel.</span></li>'
-        '<li><b>19 sur 20</b><span>ne connaissaient aucune règle sur ce qui est permis.</span></li>'
-        '</ul>'
+        schema("s4")
         + paras("Ce n'est pas une exception. C'est la situation de la plupart des entreprises aujourd'hui : un usage massif, sans cadre, avec des données qui partent on ne sait où.")
         + f'<p class="src">{statut_mesure()} &nbsp;Source : questionnaire mené chez un client, septembre 2026, 20 répondants. Chiffres mesurés.</p>'
         + '<p style="margin-top:20px"><a class="link-quiet" href="@/cas/reprendre-la-main-sur-l-ia/">Lire le cas complet</a></p>',
@@ -98,21 +96,21 @@ def accueil():
     )
     corps += section_large(
         "Trois niveaux, à votre rythme.",
-        bloc_niveaux() + mention_prix(),
+        schema("s1") + bloc_niveaux() + mention_prix(),
         intro="On peut entrer par n'importe lequel. La plupart de nos clients commencent par le premier.",
         fond="on-craie",
     )
     corps += section(
         "Nous ne vous vendons pas du temps gagné. Nous vous rendons le temps de faire votre métier.",
         paras("Dans chaque service, il y a des cailloux dans la chaussure : ces tâches indispensables qui prennent des heures et n'animent personne. Nous les retirons.")
-        + '<div class="preuve"><b>20 à 30 %</b><span>de leur temps récupéré par les animateurs d\'une enseigne en réseau, réinvesti sur le terrain.</span></div>'
+        + schema("s7")
         + f'<p class="src" style="color:var(--sur-encre)">{statut_mesure()} &nbsp;Cas client anonymisé, temps mesuré avant et après.</p>'
         + '<p style="margin-top:20px"><a class="link-quiet" href="@/cas/rendre-l-animateur-a-son-terrain/">Lire le cas</a></p>',
         fond="on-encre",
     )
     corps += section(
         "Où se cachent vos cailloux ?",
-        f'<ul class="cailloux">{lis}</ul>',
+        schema("s5") + f'<ul class="cailloux">{lis}</ul>',
         intro="Service par service, les tâches qui prennent des heures et que l'on peut retirer.",
     )
     corps += section(
@@ -121,6 +119,7 @@ def accueil():
             "Un compte gratuit peut servir à entraîner les modèles. Un compte d'entreprise vous protège mieux, mais vos données sont traitées chez l'éditeur. Une IA hébergée pour vous, en Europe, garde tout dans un espace fermé.",
             "Ce dernier niveau n'est pas réservé aux grands groupes : il démarre à <strong>95 € HT par mois</strong>, sans serveur à acheter.",
         )
+        + schema("s2")
         + '<p style="margin-top:24px"><a class="link-quiet" href="@/questions/ou-vont-mes-donnees/">Où vont vos données</a>'
         + ' &nbsp;·&nbsp; <a class="link-quiet" href="@/securite/#responsable-informatique">Pour votre responsable informatique</a></p>',
         intro="La sécurité, en clair.",
@@ -129,6 +128,7 @@ def accueil():
     corps += section(
         "Ceux qui connaissent vos métiers. Ceux qui construisent les outils.",
         paras("Écrire du code devient à la portée de tous. Ce qui reste difficile, c'est de comprendre le besoin, d'en mesurer la valeur et d'en faire un projet qui tient dans la durée. Notre équipe réunit les deux : des praticiens qui ont exercé les métiers de l'entreprise pendant des années, et des ingénieurs qui conçoivent, hébergent et maintiennent les solutions.")
+        + schema("s6")
         + '<p style="margin-top:20px"><a class="link-quiet" href="@/qui-sommes-nous/">Qui sommes-nous</a></p>',
         intro="La double compétence.",
     )
@@ -137,7 +137,7 @@ def accueil():
         engage([
             ('<a href="@/tetes-de-reseau/">Têtes de réseau</a>', "Franchise, succursales, commerce associé : nous avons pratiqué ces métiers avant de les outiller."),
             ('<a href="@/direction-performance-externalisee/">Direction de la performance externalisée</a>', "Nous restons dans la durée pour que les outils déployés livrent ce qu'on attend d'eux."),
-        ]),
+        ]) + bande(["p06", "p08", "p11"]),
         intro="Nos verticales.",
         fond="on-craie",
     )
@@ -191,8 +191,8 @@ def offres():
 
     corps = hero("Trois niveaux, une même logique : le métier d'abord.",
                  "Chaque entreprise part d'un point différent. Nos trois niveaux se suivent, mais on peut entrer par n'importe lequel.",
-                 fil=[("offres/", "Nos offres")], baseline="Nos offres")
-    corps += section_large("Les trois niveaux", bloc_niveaux())
+                 fil=[("offres/", "Nos offres")], baseline="Nos offres", photo="p02")
+    corps += section_large("Les trois niveaux", schema("s1") + bloc_niveaux())
     corps += section_large("Comparer les niveaux", tableau + mention_prix(), fond="on-craie")
     corps += section(
         "Comment choisir ?",
@@ -229,13 +229,14 @@ def niveau1():
         baseline="Niveau 1 · Se familiariser avec les outils et les données",
         extra='  <p class="hero-prix">Pour toute entreprise dont les équipes utilisent déjà l\'IA, avec ou sans règles. <b>À partir de 2 800 € HT*</b></p>\n',
         cta=[bouton_rdv("niveau1-hero"), bouton("tarifs/", "Voir les tarifs", "niveau1-tarifs")],
+        photo="p13",
     )
     corps += section(
         "Le caillou",
         paras(
             "Vos équipes se servent de l'IA tous les jours. Certaines sur un compte gratuit, d'autres sur un abonnement qu'elles paient elles-mêmes. Personne ne sait vraiment quelles données sont parties, ni ce que tout cela coûte. Et la plupart pensent que l'outil vérifie ses réponses sur Internet, alors que ce n'est pas le cas.",
             "Former sans cadrer accélérerait le risque. Cadrer sans former ne changerait rien. Il faut faire les deux, dans le bon ordre.",
-        ),
+        ) + schema("s3", "Le classement des données que nous posons avec vous, appliqué dans la charte."),
     )
     corps += section(
         "Ce que nous faisons",
@@ -308,10 +309,12 @@ def niveau2():
         baseline="Niveau 2 · Construire et déployer",
         extra='  <p class="hero-prix"><b>Hébergement à partir de 95 € HT par mois*</b></p>\n',
         cta=[bouton_rdv("niveau2-hero"), bouton("tarifs/", "Voir les tarifs", "niveau2-tarifs")],
+        photo="p03",
     )
     corps += section(
         "Le caillou",
-        paras("Vos équipes savent rédiger avec l'IA. Elles aimeraient lui confier des tâches entières : le reporting du mois, l'import de la paie, le tri des demandes. C'est là que se trouve le temps gagné. Mais entre l'envie et un outil fiable, il y a un pas que peu d'équipes franchissent seules."),
+        paras("Vos équipes savent rédiger avec l'IA. Elles aimeraient lui confier des tâches entières : le reporting du mois, l'import de la paie, le tri des demandes. C'est là que se trouve le temps gagné. Mais entre l'envie et un outil fiable, il y a un pas que peu d'équipes franchissent seules.")
+        + schema("s5"),
     )
     corps += section(
         "Ce que nous faisons",
@@ -326,7 +329,8 @@ def niveau2():
     )
     corps += section(
         "Ce que nous mesurons",
-        paras("L'indicateur est fixé avant de construire : temps passé, délai, erreurs, taux de conversion. Il est mesuré avant et après, sur un périmètre réduit. Si le gain n'est pas là, nous nous arrêtons."),
+        paras("L'indicateur est fixé avant de construire : temps passé, délai, erreurs, taux de conversion. Il est mesuré avant et après, sur un périmètre réduit. Si le gain n'est pas là, nous nous arrêtons.")
+        + schema("s8"),
     )
     prix = (
         '<dl class="data" style="grid-template-columns:1fr">'
@@ -366,6 +370,7 @@ def niveau3():
         baseline="Niveau 3 · Intégrer et internaliser",
         extra='  <p class="hero-prix"><b>Sur devis*</b>, selon les besoins et les volumes de données.</p>\n',
         cta=[bouton_rdv("niveau3-hero")],
+        photo="p15",
     )
     corps += section(
         "Pour qui",
@@ -460,6 +465,7 @@ def performance():
         fil=[("direction-performance-externalisee/", "Direction de la performance externalisée")],
         baseline="Verticale · Direction de la performance externalisée",
         cta=[bouton_rdv("perf-hero")],
+        photo="p14",
     )
     corps += section(
         "Ce que nous faisons",

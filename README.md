@@ -14,3 +14,9 @@ La V4 est générée directement dans ce dépôt par `python3 _outils/v4/build.p
 Attention : `publier.sh` recopie l'ancien générateur `site-v3` et effacerait la V4. Ne pas l'utiliser tant que les deux n'ont pas été réconciliés.
 
 Deux pages sont préparées mais non publiées (noindex, aucun lien) : `/securite/technique/` et `/questions/questions-a-poser-prestataire-ia/`. Passer `PUBLIER_TECHNIQUE = True` dans `gabarit.py` une fois les réponses techniques intégrées.
+
+### Visuels (décembre 2026)
+
+- Photos : `assets/photos/pNN-800.jpg` et `-1600.jpg`, licence Unsplash, crédit affiché sous chaque photo. Liste et textes alternatifs dans `_outils/v4/visuels.py` (`PHOTOS`).
+- Schémas S1 à S8 : dessinés en SVG par `_outils/v4/visuels.py`, insérés en ligne avec `schema("s1")`. Ils n'utilisent que des textes déjà publiés ; l'ocre est réservé aux chiffres mesurés.
+- Photos de l'équipe pour « Qui sommes-nous » : à fournir.

@@ -3,6 +3,7 @@ from gabarit import (PUBLIER_TECHNIQUE, appel_final, bouton_rdv, engage, faq, he
                      mention_prix, page, paras, section, section_large, statut_mesure, statut_neutre,
                      statut_a_mesurer)
 from pages_offres import CAS, liens_questions
+from visuels import photo as _photo, schema as _schema
 
 # Tableau des sous-traitants : repris tel quel de la page V3 (mise à jour du 21 octobre 2026).
 # À élargir et revérifier quand les réponses techniques seront arrivées.
@@ -52,15 +53,16 @@ def securite():
         "Vos données, écrites noir sur blanc.",
         "Tout le monde écrit « sécurisé ». Nous préférons vous dire où vont vos données, qui y accède, et ce que nous refusons de faire.",
         fil=[("securite/", "Sécurité et données")], baseline="Sécurité et données",
+        photo="p05",
     )
     corps += section_large(
         "Où vont vos données quand vos équipes utilisent une IA",
-        trois_chemins() + '<p style="margin-top:20px"><a class="link-quiet" href="@/questions/ou-vont-mes-donnees/">Lire la réponse détaillée</a></p>',
+        _schema("s2") + trois_chemins() + '<p style="margin-top:20px"><a class="link-quiet" href="@/questions/ou-vont-mes-donnees/">Lire la réponse détaillée</a></p>',
         intro="Trois chemins, trois niveaux de protection.",
     )
     corps += section(
         "Classez la donnée avant de la saisir",
-        classement() + '<p style="margin-top:20px"><a class="link-quiet" href="@/questions/quelles-donnees-confier-a-une-ia/">Quelles données peut-on confier à une IA ?</a></p>',
+        _schema("s3") + '<div class="sr-only">' + classement() + '</div>' + '<p style="margin-top:20px"><a class="link-quiet" href="@/questions/quelles-donnees-confier-a-une-ia/">Quelles données peut-on confier à une IA ?</a></p>',
         intro="Trois niveaux, de l'autorisé à l'interdit.",
         fond="on-craie",
     )
@@ -182,7 +184,7 @@ def cas_animateurs():
             ("Le suivi des actions", "À l'échéance de chaque action, une relance est préparée. L'animateur décide de l'envoyer."),
             ("La synthèse pour la direction", "Chaque mois, une synthèse du réseau tirée des comptes rendus, sans consolidation à la main."),
         ]) + paras("Prototype testé sur un périmètre réduit avant déploiement."),
-        '<div class="preuve preuve-clair"><b>20 à 30 %</b><span>de temps rendu aux animateurs, réinvesti sur le terrain avec les franchisés.</span></div>'
+        _schema("s7")
         + f"<p>{statut_mesure()}</p>",
         liste([
             "La visite, le diagnostic, le conseil et la relation avec le franchisé.",
@@ -234,7 +236,7 @@ def cas_siege():
         paras(
             "La direction savait que ses équipes utilisaient l'IA. Elle ne savait ni lesquelles, ni comment, ni avec quelles données.",
             "Le questionnaire a donné la réponse : 18 personnes sur 20 l'utilisaient déjà, la moitié des utilisateurs sur des comptes gratuits ou personnels, quatre outils différents, et 19 personnes sur 20 qui ne connaissaient aucune règle. La moitié pensait que l'outil vérifiait ses réponses sur Internet. Les données manipulées au siège comprenaient des informations de santé et de paie.",
-        ) + f'<p class="src">{statut_mesure()} &nbsp;Questionnaire de septembre 2026, 20 répondants.</p>',
+        ) + _schema("s4") + f'<p class="src">{statut_mesure()} &nbsp;Questionnaire de septembre 2026, 20 répondants.</p>',
         liste([
             "Questionnaire nominatif aux équipes, avec l'accord de la direction et des ressources humaines.",
             "Classement des données en trois niveaux, de l'autorisé à l'interdit.",

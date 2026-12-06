@@ -9,7 +9,7 @@ import os
 import re
 
 RACINE = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-VERSION_CSS = "1796500000"
+VERSION_CSS = "1796600000"
 SITE = "https://metivance.fr"
 
 # Mention commune à tous les prix (contenus V4, mode d'emploi).
@@ -158,6 +158,7 @@ def resoudre(texte, chemin):
             cible = cible + "index.html"
         return f'{attr}="{p}{cible}{ancre}"'
 
+    texte = re.sub(r'srcset="([^"]*)"', lambda m: 'srcset="' + m.group(1).replace("@/", p) + '"', texte)
     return re.sub(r'(href|src)="@/([^"#]*)(#[^"]*)?"', rep, texte)
 
 
@@ -204,7 +205,7 @@ def page(chemin, titre, description, corps, sujet="Entretien métier", jsonld=No
 
 
 # ------------------------------------------------------------------ composants
-def hero(titre, lead="", fil=None, baseline="", cta=None, extra=""):
+def hero(titre, lead="", fil=None, baseline="", cta=None, extra="", photo=None):
     crumbs = ""
     if fil:
         lis = ['<li><a href="@/">Accueil</a></li>']
@@ -212,7 +213,11 @@ def hero(titre, lead="", fil=None, baseline="", cta=None, extra=""):
             lis.append(f'<li><a href="@/{lien}">{nom}</a></li>')
         lis.append(f"<li>{fil[-1][1]}</li>")
         crumbs = '  <nav aria-label="Fil d\'Ariane"><ol class="crumbs">\n    ' + "\n    ".join(lis) + "\n  </ol></nav>\n"
-    out = f'<section class="hero"><div class="wrap">\n{crumbs}'
+    if photo:
+        from visuels import img, credit
+        out = (f'<section class="hero hero-photo"><div class="wrap">\n<div class="hero-texte">\n{crumbs}')
+    else:
+        out = f'<section class="hero"><div class="wrap">\n{crumbs}'
     if baseline:
         out += f'  <p class="baseline">{baseline}</p>\n'
     out += f"  <h1>{titre}</h1>\n"
@@ -221,6 +226,9 @@ def hero(titre, lead="", fil=None, baseline="", cta=None, extra=""):
     out += extra
     if cta:
         out += '  <div class="hero-cta">' + "".join(cta) + "</div>\n"
+    if photo:
+        out += (f'</div>\n<figure class="hero-img">{img(photo, eager=True, sizes="(max-width: 900px) 100vw, 45vw")}'
+                f'<figcaption>{credit(photo)}</figcaption></figure>\n')
     out += "</div></section>\n"
     return out
 
