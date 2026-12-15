@@ -30,6 +30,8 @@ REDIRECTIONS = [
     ("/ressources/mesurer-gain-ia-reseau/", "/questions/l-ia-fait-elle-gagner-du-temps/"),
     ("/ressources/equipes-reseau-ia/", "/tetes-de-reseau/equipes-reseau-ia/"),
     ("/ressources/responsable-donnees-franchise/", "/tetes-de-reseau/responsable-donnees-franchise/"),
+    # 15 décembre 2026 : l'ancien glossaire est remplacé par le glossaire IA.
+    ("/glossaire/", "/glossaire-ia/"),
 ]
 
 # Pages conservées dont on remet à jour l'en-tête et le pied de page.
@@ -100,15 +102,22 @@ def maj_fichiers_redirection():
     p = os.path.join(R, "_redirects")
     s = open(p, encoding="utf-8").read()
     if marque not in s:
-        s = s.rstrip("\n") + f"\n\n{marque}\n" + "".join(f"{a} {b} 301\n" for a, b in REDIRECTIONS)
-        open(p, "w", encoding="utf-8").write(s)
+        s = s.rstrip("\n") + f"\n\n{marque}\n"
+    manquantes = [(a, b) for a, b in REDIRECTIONS if not re.search(rf"^{re.escape(a)} ", s, re.M)]
+    if manquantes:
+        s = s.rstrip("\n") + "\n" + "".join(f"{a} {b} 301\n" for a, b in manquantes)
+    open(p, "w", encoding="utf-8").write(s)
     # .htaccess
     p = os.path.join(R, ".htaccess")
     s = open(p, encoding="utf-8").read()
+    regle = lambda a, b: f'  RewriteRule "^{a.strip("/")}/$" "{b}" [R=301,L]\n'
     if marque not in s:
-        regles = "".join(f'  RewriteRule "^{a.strip("/")}/$" "{b}" [R=301,L]\n' for a, b in REDIRECTIONS)
+        regles = "".join(regle(a, b) for a, b in REDIRECTIONS)
         s = s.replace("  RewriteEngine On\n", f"  RewriteEngine On\n\n  {marque}\n{regles}\n", 1)
-        open(p, "w", encoding="utf-8").write(s)
+    else:
+        regles = "".join(regle(a, b) for a, b in REDIRECTIONS if f'"^{a.strip("/")}/$"' not in s)
+        s = s.replace(f"  {marque}\n", f"  {marque}\n{regles}", 1)
+    open(p, "w", encoding="utf-8").write(s)
     # redirects.json
     p = os.path.join(R, "redirects.json")
     data = json.load(open(p, encoding="utf-8"))
@@ -163,7 +172,7 @@ def plan_du_site():
         "questions/": "Toutes les questions", "services/": "Tous les services", "tetes-de-reseau/": "Têtes de réseau",
         "direction-performance-externalisee/": "Direction de la performance externalisée", "approche/": "Notre approche",
         "convictions/": "Nos convictions", "qui-sommes-nous/": "Qui sommes-nous", "entretien/": "Prendre rendez-vous",
-        "autodiagnostic/": "Autodiagnostic", "glossaire/": "Glossaire", "glossaire-ia/": "Glossaire IA", "fonctions/": "Les 8 fonctions",
+        "autodiagnostic/": "Autodiagnostic", "glossaire-ia/": "Glossaire IA", "fonctions/": "Les 8 fonctions",
         "mentions-legales/": "Mentions légales", "confidentialite/": "Confidentialité", "cookies/": "Cookies",
         "plan-du-site/": "Plan du site",
     }
@@ -178,7 +187,7 @@ def plan_du_site():
     tous = sorted(titres)
     pre = lambda p: [c for c in tous if c.startswith(p) and c != p]
     grille = "".join([
-        groupe("Metivance", ["", "approche/", "convictions/", "qui-sommes-nous/", "securite/", "entretien/", "autodiagnostic/", "glossaire/", "glossaire-ia/"]),
+        groupe("Metivance", ["", "approche/", "convictions/", "qui-sommes-nous/", "securite/", "entretien/", "autodiagnostic/", "glossaire-ia/"]),
         groupe("Nos offres", [o[0] for o in G.OFFRES]),
         groupe("Par service", ["services/"] + [s[0] for s in G.SERVICES]),
         groupe("Cas clients", ["cas/"] + pre("cas/")),

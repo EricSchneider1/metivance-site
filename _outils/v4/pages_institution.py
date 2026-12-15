@@ -276,5 +276,4 @@ def tout():
     approche()
     convictions()
     retouche_entretien()
-    retouche_glossaire()
     retouche_fonctions_phares()

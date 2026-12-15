@@ -359,8 +359,8 @@ def hub():
                  cta=['<a class="btn" href="#" data-mailto data-cta="questions-poser">Poser votre question</a>'])
     corps += section_large("Par thème", f'<div class="themes">{blocs}</div>')
     corps += section("Besoin d'une définition ?",
-                     paras("Agent IA, CLOUD Act, moindre privilège : un glossaire court, en français.")
-                     + '<p><a class="link-quiet" href="@/glossaire/">Ouvrir le glossaire</a></p>', fond="on-craie")
+                     paras("Modèle, prompt, token, agent, RGPD, AI Act : les mots de l'IA expliqués en français simple, avec un exemple concret pour chacun.")
+                     + '<p><a class="link-quiet" href="@/glossaire-ia/">Ouvrir le glossaire IA</a></p>', fond="on-craie")
     corps += appel_final(position="questions")
     page("questions/", "Vos questions sur l'IA en entreprise : risques, données, coûts, équipes",
          "Risques, obligations, données, sécurité, outils, coûts, formation, gains : les questions qu'on nous pose sur l'IA en entreprise, avec une réponse courte puis le détail.",
