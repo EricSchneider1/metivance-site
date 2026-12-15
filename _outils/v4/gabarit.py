@@ -84,7 +84,7 @@ def entete():
         f'      <p class="grp">Nos offres</p>{_menu([(o[0], o[1]) for o in OFFRES])}\n'
         f'      <p class="grp">Par service</p>{_menu(SERVICES)}\n'
         f'      <p class="grp">Verticales</p>{_menu(VERTICALES)}\n'
-        f'      <p class="grp">Metivance</p>{_menu(METIVANCE)}\n'
+        f'      <p class="grp">Metivance</p>{_menu(METIVANCE + [("glossaire-ia/", "Glossaire IA")])}\n'
         '      <p style="margin-top:20px"><a class="btn" href="@/entretien/" data-cta="menu-mobile" data-calendly>Prenons 30 minutes</a></p>\n'
         '    </div></details>'
     )
