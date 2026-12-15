@@ -12,6 +12,7 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 
 import gabarit as G  # noqa: E402
+import page_glossaire_ia  # noqa: E402
 import pages_institution  # noqa: E402
 import pages_offres  # noqa: E402
 import pages_questions  # noqa: E402
@@ -162,7 +163,7 @@ def plan_du_site():
         "questions/": "Toutes les questions", "services/": "Tous les services", "tetes-de-reseau/": "Têtes de réseau",
         "direction-performance-externalisee/": "Direction de la performance externalisée", "approche/": "Notre approche",
         "convictions/": "Nos convictions", "qui-sommes-nous/": "Qui sommes-nous", "entretien/": "Prendre rendez-vous",
-        "autodiagnostic/": "Autodiagnostic", "glossaire/": "Glossaire", "fonctions/": "Les 8 fonctions",
+        "autodiagnostic/": "Autodiagnostic", "glossaire/": "Glossaire", "glossaire-ia/": "Glossaire IA", "fonctions/": "Les 8 fonctions",
         "mentions-legales/": "Mentions légales", "confidentialite/": "Confidentialité", "cookies/": "Cookies",
         "plan-du-site/": "Plan du site",
     }
@@ -177,7 +178,7 @@ def plan_du_site():
     tous = sorted(titres)
     pre = lambda p: [c for c in tous if c.startswith(p) and c != p]
     grille = "".join([
-        groupe("Metivance", ["", "approche/", "convictions/", "qui-sommes-nous/", "securite/", "entretien/", "autodiagnostic/", "glossaire/"]),
+        groupe("Metivance", ["", "approche/", "convictions/", "qui-sommes-nous/", "securite/", "entretien/", "autodiagnostic/", "glossaire/", "glossaire-ia/"]),
         groupe("Nos offres", [o[0] for o in G.OFFRES]),
         groupe("Par service", ["services/"] + [s[0] for s in G.SERVICES]),
         groupe("Cas clients", ["cas/"] + pre("cas/")),
@@ -361,6 +362,57 @@ section:not(.on-encre) .data dd{color:var(--graphite)}
   .cailloux a:has(.picto){grid-template-columns:44px 1fr;column-gap:14px}
   .cailloux a:has(.picto) span{grid-column:2}
 }
+
+/* ------------------------------------------------------------------ glossaire IA (15 décembre 2026) */
+.gl-maj{margin-top:20px;font-size:14px;font-weight:600;color:var(--sur-encre)}
+.gl-maj time{color:var(--blanc)}
+.gl-sommaire{list-style:none;padding:0;margin:8px 0 28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:900px){.gl-sommaire{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.gl-sommaire{grid-template-columns:1fr}}
+.gl-sommaire a{display:grid;grid-template-columns:auto 1fr;column-gap:12px;padding:14px 16px;background:var(--craie);border-top:3px solid var(--encre);text-decoration:none;color:var(--encre);height:100%}
+.gl-sommaire a:hover{border-top-color:var(--terre)}
+.gl-num{grid-row:span 2;font-size:24px;font-weight:800;color:var(--terre);line-height:1}
+.gl-sommaire b{font-size:16px}
+.gl-nb{font-size:13px;color:var(--pierre-fonce)}
+.gl-outils{position:sticky;top:var(--h-top);z-index:20;background:var(--blanc);border-top:1px solid var(--pierre);border-bottom:1px solid var(--pierre);padding:16px 0 10px}
+.gl-champ input{width:100%;font:inherit;font-size:17px;padding:12px 16px;border:2px solid var(--encre);border-radius:0;background:var(--blanc);color:var(--encre)}
+.gl-champ input:focus-visible{outline:3px solid var(--terre);outline-offset:2px}
+.gl-filtres{margin:12px 0 0;gap:6px}
+@media (max-width:900px){.gl-filtres{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}}
+.gl-filtres button{white-space:nowrap;font-size:13px;padding:6px 12px}
+.gl-compte{margin:4px 0 0;font-size:13px;color:var(--pierre-fonce)}
+@media (max-width:600px){
+  .gl-outils{padding:10px 0 6px}
+  .gl-champ input{font-size:16px;padding:9px 12px}
+  .gl-filtres{margin-top:8px}
+  .gl-compte{font-size:12px;margin:0}
+  .gl-rubrique,.gl-terme{scroll-margin-top:calc(var(--h-top) + 140px)}
+}
+.gl-rubrique[hidden],.gl-terme[hidden],.gl-cta-milieu[hidden],#gl-vide[hidden]{display:none}
+.gl-num-grand{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--terre);margin:0 0 8px}
+.gl-liste{margin:0}
+.gl-terme{padding:18px 0;border-top:1px solid var(--pierre)}
+.gl-terme:last-child{border-bottom:1px solid var(--pierre)}
+.gl-terme dt{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 6px}
+.gl-lien{font-size:19px;font-weight:750;color:var(--encre);text-decoration:none;letter-spacing:-.01em}
+.gl-lien:hover{color:var(--terre-fonce);text-decoration:underline}
+.gl-copier{font-size:12px;font-weight:600;color:var(--pierre-fonce);background:none;border:1px solid var(--pierre);padding:2px 8px;cursor:pointer;opacity:0;transition:opacity .15s}
+.gl-terme:hover .gl-copier,.gl-terme:focus-within .gl-copier,.gl-cible .gl-copier{opacity:1}
+@media (hover:none){.gl-copier{opacity:1}}
+.gl-copier:hover{color:var(--terre-fonce);border-color:var(--terre)}
+.gl-terme dd{margin:0}
+.gl-terme dd p{margin:0 0 8px;font-size:16px;line-height:1.6}
+.gl-pratique{padding-left:14px;border-left:3px solid var(--pierre);color:var(--graphite)}
+.gl-pratique span{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--terre-fonce);margin-bottom:2px}
+.gl-cible{background:var(--craie);box-shadow:0 0 0 12px var(--craie)}
+.gl-cible .gl-pratique{border-left-color:var(--terre)}
+.gl-rubrique,.gl-terme{scroll-margin-top:calc(var(--h-top) + 190px)}
+.gl-sources{margin-top:24px;font-size:13px;color:var(--pierre-fonce)}
+.gl-cta{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:center;border-left:4px solid var(--terre);padding:8px 0 8px 28px}
+.gl-cta h2{font-size:clamp(24px,2.6vw,34px);margin:4px 0 12px}
+.gl-cta p{margin:0}
+.gl-cta .baseline{color:var(--terre-fonce);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin:0}
+@media (max-width:820px){.gl-cta{grid-template-columns:1fr}}
 """
 
 
@@ -381,6 +433,7 @@ def main():
     pages_securite_cas.tout()
     pages_questions.tout()
     pages_institution.tout()
+    page_glossaire_ia.tout()
     stubs_redirection()
     maj_fichiers_redirection()
     maj_entetes()
