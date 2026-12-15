@@ -363,5 +363,10 @@
     "from": "/ressources/responsable-donnees-franchise/",
     "to": "/tetes-de-reseau/responsable-donnees-franchise/",
     "status": 301
+  },
+  {
+    "from": "/glossaire/",
+    "to": "/glossaire-ia/",
+    "status": 301
   }
 ]

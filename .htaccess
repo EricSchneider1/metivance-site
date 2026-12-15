@@ -3,6 +3,7 @@
   RewriteEngine On
 
   # V4 (5 décembre 2026)
+  RewriteRule "^glossaire/$" "/glossaire-ia/" [R=301,L]
   RewriteRule "^methode/$" "/approche/" [R=301,L]
   RewriteRule "^ia-metier-tete-de-reseau/$" "/tetes-de-reseau/" [R=301,L]
   RewriteRule "^ressources/$" "/questions/" [R=301,L]

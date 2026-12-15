@@ -108,7 +108,7 @@ def pied():
         '      </div>\n'
         f'      <div><h2>Nos offres</h2><ul>{li([(o[0], o[1]) for o in OFFRES])}</ul></div>\n'
         f'      <div><h2>Par service</h2><ul>{li(SERVICES)}</ul><h2 style="margin-top:24px">Verticales</h2><ul>{li(VERTICALES)}</ul></div>\n'
-        f'      <div><h2>Metivance</h2><ul>{li(METIVANCE)}<li><a href="@/glossaire/">Glossaire</a></li></ul>'
+        f'      <div><h2>Metivance</h2><ul>{li(METIVANCE)}<li><a href="@/glossaire-ia/">Glossaire IA</a></li></ul>'
         '<h2 style="margin-top:24px">Nous parler</h2><ul>'
         '<li><a href="@/entretien/">Prendre rendez-vous (30 min)</a></li>'
         '<li><a href="@/autodiagnostic/">Faire l\'autodiagnostic</a></li>'
